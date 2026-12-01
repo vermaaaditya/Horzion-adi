@@ -1,219 +1,150 @@
-<p align="center"><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
-
 <p align="center">
-  <a href="https://github.com/horizon-rust/horizon"><img src="docs/media/brand/icon.svg" alt="Horizon logo" width="104" height="104"></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://ely.by"><img src="docs/media/elyhorizon/elyby-logo.png" alt="Ely.by logo" width="104" height="104"></a>
-</p>
-
-<h1 align="center">Elyhorizon</h1>
-
-<p align="center">
-  <b>Horizon with Ely.by accounts for Windows, Linux and macOS.</b><br>
-  An independent fork of <a href="https://github.com/horizon-rust/horizon">Horizon</a>, a Minecraft: Java Edition 26.3 client written in Rust.
+  <img src="docs/media/banner.webp" alt="Horizon: the game you know, rebuilt in Rust" width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/kkerneldev/Elyhorizon/actions/workflows/elyhorizon-release.yml"><img src="https://github.com/kkerneldev/Elyhorizon/actions/workflows/elyhorizon-release.yml/badge.svg" alt="Elyhorizon build"></a>
-  <img src="https://img.shields.io/badge/Windows-x64-5b3fd6" alt="Windows x64">
-  <img src="https://img.shields.io/badge/Linux-x86__64-208260" alt="Linux x86_64">
-  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%7C%20Intel-555555" alt="macOS Apple Silicon and Intel">
-  <img src="https://img.shields.io/badge/Ely.by-Browser%20OAuth-208260" alt="Ely.by sign-in through your browser">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5b3fd6" alt="MIT license"></a>
+  <a href="https://playhorizon.dev"><b>Website</b></a> ·
+  <a href="#download"><b>Download</b></a> ·
+  <a href="https://playhorizon.dev/docs/"><b>Docs</b></a> ·
+  <a href="https://discord.gg/playhorizon"><b>Discord</b></a> ·
+  <a href="ROADMAP.md"><b>Roadmap</b></a> ·
+  <a href="#contributing"><b>Contributing</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/kkerneldev/Elyhorizon/releases"><b>Download installer</b></a> ·
-  <a href="docs/elyby-account.md"><b>Ely.by setup</b></a> ·
-  <a href="docs/elyhorizon-releases.md"><b>Build a release</b></a> ·
-  <a href="https://github.com/kkerneldev/Elyhorizon/issues"><b>Report an issue</b></a> ·
-  <a href="https://github.com/horizon-rust/horizon"><b>Original Horizon</b></a>
+  <img src="https://img.shields.io/badge/vanilla%20parity-100%25-F0795A" alt="Vanilla parity 100%">
+  <a href="#project-status"><img src="https://img.shields.io/badge/player--visible%20gaps-0%20open-F0795A" alt="Player-visible gaps open"></a>
 </p>
 
-## About this fork
+# Horizon
 
-**Elyhorizon is a separate Horizon distribution with Ely.by integration.** It is
-built on the original Horizon Rust client. This fork adds browser sign-in with
-Ely.by, passes your account name and UUID to the game, loads skins, and provides
-a Windows installer that installs the launcher alongside its matching client.
+**Minecraft: Java Edition 26.3, rewritten in Rust.** Your worlds, the same rules and the same terrain as the Java game, checked against it by hundreds of differential tests, in one native program with no Java. Free, open source (MIT) and unofficial: you play it with your own copy of Java Edition.
 
-This project is developed independently of the Horizon and Ely.by teams. The
-logos identify the projects behind the integration and do not imply an official
-partnership.
+<p align="center">
+  <img src="docs/media/readme/valley.webp" alt="A river valley with a plains village, savanna hills and a cherry grove, seen from above with a long view distance" width="100%">
+</p>
 
-| Feature | What Elyhorizon provides |
-| --- | --- |
-| Ely.by accounts | Sign in through your system browser, select an account, and refresh sessions |
-| Player name and skin | Pass the selected account to Horizon and load textures from Ely.by |
-| Minecraft Java | Use authlib-injector for Java instances launched with Ely.by |
-| Installation | Windows setup, Linux AppImage and macOS DMG, each including the matching Horizon client |
-| Portable launch | Windows/macOS ZIP and Linux tar.gz packages containing both executables |
-| Release builds | GitHub Actions builds Windows, Linux and both Mac architectures, checks packages, and publishes the files |
+## What works today
 
-## Supported platforms
+Everything below is in the current release.
 
-| Platform | Architecture / baseline | Downloads |
+- **The game.** Survival, creative, hardcore and spectator; vanilla world generation in all three dimensions, mobs, villagers, raids, redstone, every command, the HUD and the recipe book. Vanilla saves open as they are, and worlds from 1.8 to 26.2 are upgraded.
+- **Multiplayer.** Join vanilla and Horizon servers (online mode included), open a world to LAN, or invite friends with a code from the launcher's Home page.
+- **Graphics.** Distant terrain up to 1,024 chunks, graphics presets, HDR and controllers, all off by default where they would change the vanilla look ([settings](https://playhorizon.dev/docs/settings)).
+- **Packs.** Resource packs, data packs and shader packs ([below](#mods-and-shader-packs)).
+- **Mods.** Content mods and native Rust mods, installed from the launcher ([below](#mods-and-shader-packs)).
+- **Servers.** Host one from the launcher, or run `horizon-server` on a VPS ([below](#host-a-server)).
+- **The launcher.** It installs and updates the game, prepares its files from your copy of Minecraft, and updates itself.
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/readme/sunset.webp" alt="Sunset behind a cherry grove on a hill, with a river below"></td>
+    <td width="50%"><img src="docs/media/readme/nether.webp" alt="A crimson forest in the Nether, with a piglin among the fungi"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/media/readme/survival.webp" alt="Survival in a village square: two villagers, flowers, the hotbar, health and hunger"></td>
+    <td width="50%"><img src="docs/media/readme/multiplayer.webp" alt="Two players in a LAN world: the other player's name tag and the player list"></td>
+  </tr>
+</table>
+
+<sub>Nightly 2026-11-05 on a Mac mini (Apple M4 Pro, Metal): vanilla's textures, no mods or shader packs, render distance 32 with distant terrain on.</sub>
+
+## Performance
+
+**Horizon draws more frames per second than Java Edition, and loads faster, on the same machine, world and path.** `tools/perf_bench.py` runs each game in turn, from a fresh world (seed 1234), waiting for the terrain and then flying it over a village, a forest, an ocean and a mountain. Measured on 2026-10-29/30 on an idle Windows 11 machine (Ryzen 7 9800X3D, RTX 5080), Horizon v0.2.97 as the launcher installs it, 1280x720 in a window, VSync off, three games per figure. Frames per second, mean of the four scenes, with the slowest 1% of frames in brackets:
+
+| Render distance | Horizon v0.2.97 | Vanilla 26.3 | Vanilla + mods |
+| --- | --- | --- | --- |
+| 8 chunks | 3,289 (1,327) | 2,437 (640) | 2,375 (709) |
+| 16 chunks | 2,074 (598) | 1,661 (375) | 1,586 (432) |
+| 32 chunks | 1,207 (333) | 1,031 (176) | 879 (264) |
+
+"Vanilla + mods" is Sodium, Lithium, FerriteCore and ImmediatelyFast. Horizon reaches the title screen in 2.9–3.2 s against vanilla's 7.5–7.7 s (the modded client's 10.8–11.1 s), loads a scene's chunks 2.9–3.8 times faster, and playing holds a steady working set of 1.1–1.7 GB against 1.9–2.9 GB. Every scene with its confidence interval and the run's load log: [the 2026-10-29 reports](benchmarks/perf/windows-9800x3d-5080-2026-10-29.md). Method, and how to measure your own machine: [docs/benchmark.md](docs/benchmark.md). [playhorizon.dev/benchmarks](https://playhorizon.dev/benchmarks) puts these runs beside a 2016 laptop, a Mac mini and a gaming desktop.
+
+## Download
+
+Get **the Horizon launcher** from [playhorizon.dev](https://playhorizon.dev), or from [the launcher releases](https://github.com/horizon-rust/horizon/releases?q=launcher&expanded=true):
+
+| Platform | File | Needs |
 | --- | --- | --- |
-| Windows | x64 | Installer EXE, portable ZIP |
-| Linux | x86_64, glibc 2.35+; Ubuntu 22.04+, Debian 12+, current Arch and compatible Fedora | AppImage, tar.gz |
-| macOS | Apple Silicon (arm64) and Intel (x64); macOS 12+ build target | DMG, app bundle ZIP |
+| Windows x64 | `horizon-launcher-setup.exe` | Windows 10 or 11, a GPU with Vulkan or DirectX 12 |
+| Windows on Arm | `horizon-launcher-setup-arm64.exe` | Windows 11 on Arm |
+| macOS, Apple Silicon | `horizon-launcher-macos-arm64.dmg` | macOS 12 or later |
+| macOS, Intel | `horizon-launcher-macos-x64.dmg` | macOS 12 or later |
+| Linux x86-64 | `horizon-launcher-linux-x86_64.AppImage` or `.tar.gz` | a glibc distribution, X11 or Wayland, a GPU with Vulkan or OpenGL 3.3 |
 
-Package startup checks run in GitHub Actions. macOS checks use macOS 15 runners;
-compatibility with older macOS versions, graphics and interactive browser sign-in
-must also be verified on the target machine.
+**You also need a Microsoft account that owns Minecraft: Java Edition.** You sign in with it in the launcher, which plays only with an account that owns the game ([why](docs/microsoft-account.md)). Horizon contains no Minecraft code or assets: an existing install (official launcher, Prism, MultiMC...) is reused, and without one the launcher downloads 26.3 from Mojang for your account. Step by step: [Install and first launch](https://playhorizon.dev/docs/install).
 
-## Download and install
+<table>
+  <tr>
+    <td width="50%"><img src="docs/media/readme/launcher-home.webp" alt="The launcher's Home page: the Horizon instance, Play, the version picker, the friend invite field, screenshots and the patch log"></td>
+    <td width="50%"><img src="docs/media/readme/launcher-mods.webp" alt="The launcher's Mods page: Horizon's mod registry with Zoom selected, and tabs for modpacks, resource packs, shader packs and data packs"></td>
+  </tr>
+</table>
 
-### Windows
+## Mods and shader packs
 
-1. Open [this fork's Releases](https://github.com/kkerneldev/Elyhorizon/releases).
-2. Download **`Elyhorizon-<version>-windows-x64-setup.exe`**.
-3. Run the installer, choose a folder, and optionally add a desktop shortcut.
-4. Open **Elyhorizon** from the Start menu, add your Ely.by account, and select it before playing.
+- **Content mods** (`.hmod`): blocks, items, recipes, loot, models and textures, with no code.
+- **Native mods** (`.hnmod`): Rust that the launcher compiles into the game for you, with nothing to install.
+- **Java mods** (Fabric, NeoForge, Forge) don't run: Horizon has no Java. The launcher carries over the data and assets inside their jars, and imports modpacks (`.mrpack`, CurseForge zips, Prism instances) the same way ([modpacks](https://playhorizon.dev/docs/modpacks)).
+- **Shader packs**: Iris/OptiFine-format packs (`shaders/` folders) and Horizon's own WGSL packs, under Video Settings → Shader Packs ([pack format](docs/shaders.md)).
 
-The installer runs for the current user without administrator access. It places
-both executables together and adds an uninstall entry to Windows Installed Apps.
-You need Windows x64 and a GPU suitable for Horizon.
+Mods are off by default: a fresh install plays exactly like vanilla 26.3. The launcher's Mods page browses Horizon's registry and Modrinth. [Mods](https://playhorizon.dev/docs/mods) · [make a mod](docs/mods.md).
 
-For a portable setup, download `Elyhorizon-<version>-windows-x64.zip`, extract
-**the entire folder**, and run `horizon-launcher.exe`. Keep `horizon-launcher.exe`
-and `horizon-client.exe` together so the launcher can use the client with Ely.by
-support. Imported builds and builds with native mods use their own executable.
+## Host a server
 
-If no downloads are available yet, run the
-[release workflow](docs/elyhorizon-releases.md) in your GitHub repository first.
+The launcher's **Servers** page creates, starts, backs up and updates a server, and invites friends. On a VPS, `horizon-server` installs with one command, needs no Java, and takes vanilla 26.3 and Horizon players alike. [Host a server](https://playhorizon.dev/docs/hosting) ([reference](docs/hosting.md)).
 
-### Linux: Arch, Ubuntu, Debian, Fedora and compatible distributions
+## Agent control
 
-Download `Elyhorizon-<version>-linux-x86_64.AppImage` from Releases, then run:
+AI agents and scripts can play Horizon. `horizon-ctl`, shipped with the game, reads its state as JSON and acts like a player; `horizon-ctl mcp` serves the same commands over MCP.
 
 ```sh
-chmod +x Elyhorizon-<version>-linux-x86_64.AppImage
-./Elyhorizon-<version>-linux-x86_64.AppImage
+horizon-ctl launch --world Survival --seed 5 --wait   # finds the version the launcher installed
+horizon-ctl state                                       # position, health, food, target, screen...
+horizon-ctl goto -0.5 65 -2.5 --near 2.5                # walks there along a path
+horizon-ctl break -1 65 -3                              # mines it; replies with the drops
 ```
 
-The AppImage contains the launcher, matching Horizon client and bundled application
-libraries. It targets desktop systems with glibc 2.35 or newer: Ubuntu 22.04+,
-Debian 12+, current Arch and compatible Fedora releases. Graphics drivers must
-come from your distribution. If FUSE is unavailable, add `--appimage-extract-and-run`.
-
-A `linux-x86_64.tar.gz` is also available. Extract the entire folder and run
-`./horizon-launcher`, keeping `horizon-client` beside it. This archive relies on
-system libraries; the AppImage is the recommended portable download.
-
-### macOS: Apple Silicon and Intel
-
-Choose `macos-arm64.dmg` for Apple Silicon (M1/M2/M3 and later) or `macos-x64.dmg`
-for an Intel Mac. Open the DMG and drag **Elyhorizon.app** into **Applications**.
-A ZIP of the same app is also available. Both the launcher and matching Horizon
-client are inside the app bundle; keep the bundle intact.
-
-These builds are ad hoc signed, not Apple-notarized. macOS may require explicit
-approval in **System Settings → Privacy & Security** before first launch.
-
-## Sign in with Ely.by
-
-Authentication opens the Ely.by website in your browser. Enter your password and
-two-factor code on the website; tokens are saved in your system credential store.
-
-Release maintainers register a public Desktop application once and compile its
-public ID into the launcher through GitHub Actions Variables. End users do not
-configure environment variables or client secrets. The local browser flow uses
-S256 PKCE and a loopback callback, with no separately hosted backend.
-See [account setup and release verification](docs/elyby-account.md).
-
-Ely.by provides accounts and textures. Minecraft files, libraries, and resources
-are downloaded from official sources or reused from an existing installation.
-They are not included in the Elyhorizon installer.
-
-Ely.by accounts work with servers configured for Ely.by authentication.
-Access to servers using Microsoft authentication depends on that server's requirements.
-
-## A look at Horizon
-
-These upstream Horizon screenshots show the base interface and game on which
-this fork is built.
-
-<p align="center">
-  <img src="docs/media/launcher-play.webp" alt="Horizon launcher home page" width="780">
-</p>
-
-<p align="center">
-  <img src="docs/media/sunset.webp" alt="Sunset over a village in the Horizon Rust client" width="780">
-</p>
-
-## Build a release with GitHub Actions
-
-Open **Actions → Elyhorizon release → Run workflow**, enter a new
-version such as `0.2.1`, and enable `publish`. You can also push a tag such as
-`elyhorizon-v0.2.1`.
-
-A successful build publishes the installer, portable ZIP, and `SHA256SUMS` to
-Releases. Actions tests the installer by installing it, checking the hashes of
-both executables, and uninstalling it. See the
-[release guide](docs/elyhorizon-releases.md) for details.
+`horizon-ctl help` lists every command. [Agent control](docs/native-client.md#agent-control-horizon-ctl-and-mcp).
 
 ## Build from source
 
-Development requires Rust, Python 3.10+, and JDK 25. Game resource preparation is
-described in the [client documentation](docs/native-client.md) and
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Needs Rust 1.90+, Python 3.10+, JDK 25, and on Linux `libasound2-dev libudev-dev`. `horizon-prepare` builds the game's resources from **your own copy** of Java Edition 26.3 (checked against `research-lock.json`) and never downloads it:
+
+1. **Client:** play 26.3 once in the official launcher. Horizon reads `~/.minecraft` (or `--minecraft-dir` / `HORIZON_MINECRAFT_DIR`).
+2. **Server jar:** the 26.3 server jar (`downloads.server.url` in `versions/26.3/26.3.json`), passed once with `--server-jar` or `HORIZON_SERVER_JAR`.
 
 ```sh
-git clone https://github.com/kkerneldev/Elyhorizon.git
-cd Elyhorizon
-cargo build --release --locked -p horizon-client --bin horizon-client
-cargo build --manifest-path launcher/Cargo.toml --release --locked --bin horizon-launcher
+git clone https://github.com/horizon-rust/horizon.git
+cd horizon
+cargo run --release -p horizon-prepare -- --prepare --server-jar ~/Downloads/server.jar   # needs JDK 25
+cargo run --release -p horizon-prepare -- sounds   # optional: sounds from your launcher install
+cargo run --release -p horizon-client
 ```
 
-Place the built `horizon-launcher.exe` and `horizon-client.exe` in the same folder
-to use Ely.by support. Prepared game files are stored separately in the ignored
-`.local/` directory; never add them to the repository.
+Prepared files land in the gitignored `.local/`: never commit or share them. Options, controls and architecture: [the native client guide](docs/native-client.md); all developer docs: [docs/README.md](docs/README.md).
 
-## Issues and contributions
+## Contributing
 
-Report problems with Ely.by sign-in, the installer, or changes in this fork in
-[Elyhorizon Issues](https://github.com/kkerneldev/Elyhorizon/issues).
-Include the build version, the action that triggered the issue, and the error
-message. Do not include passwords, tokens, or the OAuth application secret.
+Issues and pull requests are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) (vanilla first, small pull requests), and see [ROADMAP.md](ROADMAP.md) or [playhorizon.dev/hub](https://playhorizon.dev/hub) for what's next. Questions: [Discord](https://discord.gg/playhorizon). Before a pull request, run the self-check and paste its output:
 
-Upstream engine documentation: [Horizon](https://github.com/horizon-rust/horizon),
-[architecture](docs/architecture.md), [mods](docs/mods.md),
-[servers](docs/hosting.md), and [horizon-ctl control](docs/agent-control.md).
+```sh
+git config core.hooksPath .githooks
+python3 tools/pr_ready.py
+```
 
-## Credits and license
-
-- **Horizon** is the original project by [Ludovic Marie](https://github.com/ludovic111) and [Horizon contributors](https://github.com/horizon-rust/horizon/graphs/contributors).
-- **Elyhorizon** is [this fork](https://github.com/kkerneldev/Elyhorizon), adding Ely.by support and its own Windows distribution.
-- **Ely.by** is the [account and skin service](https://ely.by) used by the integration.
-
-Source code is distributed under the [MIT license](LICENSE); dependencies retain
-their own licenses ([notices](THIRD_PARTY_NOTICES.md)). Horizon and Ely.by logos
-belong to their respective projects; see [image sources](docs/media/elyhorizon/README.md).
-
-Elyhorizon is not an official Minecraft product and is not affiliated with Mojang
-or Microsoft. Minecraft code and game assets are not distributed in this repository.
-
-<details>
-<summary>Upstream Horizon technical audit</summary>
-
-The audit below is preserved from the upstream README. Its date is stated in the
-report; the results cover that test suite, not every scenario in this fork.
-
-<p>
-  <img src="https://img.shields.io/badge/vanilla%20parity-100%25-F0795A" alt="Upstream vanilla parity 100% of audited tests">
-  <img src="https://img.shields.io/badge/player--visible%20gaps-833%20open-F0795A" alt="Upstream player-visible gaps: 833 open">
-</p>
+It runs rustfmt, clippy, the touched crates' tests, the Python tests, the public-tree check and the vanilla harnesses your change affects. Never commit game files, decompiled source or prepared resources.
 
 ## Project status
 
-**Player-visible gaps: 833 open** of the 833 the [port ledger](tools/port_ledger.py) found, reading every vanilla 26.3 method against Horizon's code: vanilla behaviour a player would notice that Horizon doesn't have yet. By area: Screens, HUD and client packets [197](https://github.com/horizon-rust/horizon/issues/3518); Entity and block rendering, models [129](https://github.com/horizon-rust/horizon/issues/3519); Animals [110](https://github.com/horizon-rust/horizon/issues/3512); Server and players on the server [106](https://github.com/horizon-rust/horizon/issues/3520); Blocks, redstone and fluids [86](https://github.com/horizon-rust/horizon/issues/3516); Entities, projectiles, vehicles and decorations [64](https://github.com/horizon-rust/horizon/issues/3514); Monsters and bosses [53](https://github.com/horizon-rust/horizon/issues/3513); Mob AI, villagers and raids [35](https://github.com/horizon-rust/horizon/issues/3521); World, world generation and saves [32](https://github.com/horizon-rust/horizon/issues/3517); Items, enchantments and inventories [21](https://github.com/horizon-rust/horizon/issues/3515). This number goes down as gaps close (`tools/parity_gaps.py`); the harness results below say that what is tested matches.
+**Player-visible gaps: 0 open** of the 833 the [port ledger](tools/port_ledger.py) found, reading every vanilla 26.3 method against Horizon's code: vanilla behaviour a player would notice that Horizon doesn't have yet. By area: Animals [0](https://github.com/horizon-rust/horizon/issues/3512); Monsters and bosses [0](https://github.com/horizon-rust/horizon/issues/3513); Entities, projectiles, vehicles and decorations [0](https://github.com/horizon-rust/horizon/issues/3514); Items, enchantments and inventories [0](https://github.com/horizon-rust/horizon/issues/3515); Blocks, redstone and fluids [0](https://github.com/horizon-rust/horizon/issues/3516); World, world generation and saves [0](https://github.com/horizon-rust/horizon/issues/3517); Screens, HUD and client packets [0](https://github.com/horizon-rust/horizon/issues/3518); Entity and block rendering, models [0](https://github.com/horizon-rust/horizon/issues/3519); Server and players on the server [0](https://github.com/horizon-rust/horizon/issues/3520); Mob AI, villagers and raids [0](https://github.com/horizon-rust/horizon/issues/3521). This number goes down as gaps close (`tools/parity_gaps.py`); the harness results below say that what is tested matches.
 
-The table is the project's own audit: every subsystem matches vanilla in every harness that compares it. 100% means 100% of what the harnesses compare, not that nothing else differs.
+The table is the project's own audit: every subsystem matches vanilla in every harness that compares it. 100% means 100% of what the harnesses compare, not that nothing else differs. What players still run into: [known issues](docs/known-issues.md).
 
 ### Java parity: 100%
 
-Scores: 0 (absent), 0.25 (started), 0.5 (playable, major features missing), 0.75 (mostly complete) or 1 (complete and verified by differential tests); the percentage is their average. Last audited 2026-10-13: all 281 harnesses pass on Linux and macOS. The [port ledger](tools/port_ledger.py) adds a method-by-method view of what is ported.
+Scores: 0 (absent), 0.25 (started), 0.5 (playable, major features missing), 0.75 (mostly complete) or 1 (complete and verified by differential tests); the percentage is their average. Last audited 2026-10-13: the harnesses pass on Linux and macOS. The [port ledger](tools/port_ledger.py) adds a method-by-method view of what is ported.
 
 | Subsystem | Score | Main gaps |
 | --- | ---: | --- |
@@ -232,6 +163,8 @@ Scores: 0 (absent), 0.25 (started), 0.5 (playable, major features missing), 0.75
 | Audio | 1 | None: the sound engine, sound events, music, situational music, ambience and subtitles match vanilla |
 | Block behaviours and ticking | 1 | None: block updates, random ticks, redstone, dispensers (6,000 cases), crafters (4,000), container spills (4,000), copper golems and the sculk family (435 scenarios) match |
 
-</details>
+## Licence
 
-See the [0.2.2 verification checklist](docs/elyhorizon-0.2.2-verification.md) for clean-install testing, authentication diagnostics and current verification limits.
+[MIT](LICENSE), for the project's original work; dependencies keep their own licences ([notices](THIRD_PARTY_NOTICES.md)). Horizon is made by [Ludovic Marie](https://lu4ovic.com) ([@ludovic111](https://github.com/ludovic111)) and [its contributors](https://github.com/horizon-rust/horizon/graphs/contributors); support it on [GitHub Sponsors](https://github.com/sponsors/ludovic111).
+
+NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT. Minecraft is a trademark of Mojang Synergies AB; its code and assets belong to Mojang and Microsoft under the [Minecraft EULA](https://www.minecraft.net/en-us/eula).

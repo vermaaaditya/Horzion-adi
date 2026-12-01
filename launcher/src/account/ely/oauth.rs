@@ -217,12 +217,12 @@ impl BrowserFlow {
             Ok(_) => reply(
                 &mut browser,
                 200,
-                "Login successful! Returning to Elyhorizon...",
+                "Login successful! Returning to Horizon...",
             ),
             Err(_) => reply(
                 &mut browser,
                 502,
-                "Sign-in could not be completed. Return to Elyhorizon for details.",
+                "Sign-in could not be completed. Return to Horizon for details.",
             ),
         }
         result
@@ -274,7 +274,7 @@ impl BrowserFlow {
                         Callback::Ignore => reply(
                             &mut stream,
                             400,
-                            "Invalid Ely.by callback. Return to Elyhorizon and try again.",
+                            "Invalid Ely.by callback. Return to Horizon and try again.",
                         ),
                     }
                 }
